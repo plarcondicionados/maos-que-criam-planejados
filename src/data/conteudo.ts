@@ -9,11 +9,26 @@ import equipeInstalacao from '@/assets/images/equipe-instalacao.webp'
 import barracaJunina from '@/assets/images/servico-barraca-junina.webp'
 import fabricaVistaGeral from '@/assets/images/fabrica-vista-geral.webp'
 
-/** Campanha de fim de ano: faixa no topo e botão principal do hero. */
+/**
+ * Campanha de vagas: o mês de entrega é sempre o mês seguinte ao atual,
+ * calculado no navegador. Assim a faixa se atualiza sozinha todo mês,
+ * sem precisar publicar o site de novo.
+ */
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const hoje = new Date()
+const entrega = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 1)
+const mesEntrega = `${MESES[entrega.getMonth()]} de ${entrega.getFullYear()}`
+// Na virada do ano (dezembro), convida a começar o ano novo com o ambiente pronto.
+const viradaDoAno = entrega.getFullYear() > hoje.getFullYear()
+
 export const campanha = {
-  faixa: '⚠️ Para entrega em Janeiro, fechamento até 30 de Novembro',
-  mensagem:
-    'Olá! Vi que para garantir a entrega em Janeiro preciso fechar em Novembro. Quero ver a disponibilidade para medição e orçamento, quais horários vocês têm?',
+  faixa: `Últimas vagas para entrega e montagem no final de ${mesEntrega}. Feche seu projeto agora!`,
+  destaque: viradaDoAno
+    ? `Últimas vagas para entrega e montagem no final de ${mesEntrega}. Feche seu projeto agora e comece ${entrega.getFullYear()} com seu ambiente novo!`
+    : `Últimas vagas para entrega e montagem no final de ${mesEntrega}. Feche seu projeto agora!`,
+  cta: `Quero garantir minha vaga em ${MESES[entrega.getMonth()]}`,
+  mensagem: `Olá! Vi que ainda há vagas para entrega e montagem no final de ${mesEntrega}. Quero fechar meu projeto: quais horários vocês têm para medição e orçamento?`,
+  faq: `Estamos com as últimas vagas para entrega e montagem no final de ${mesEntrega}.`,
 }
 
 export const hero = {
@@ -25,9 +40,9 @@ export const hero = {
     'Mais de 25 anos de marcenaria em Ribeirão Preto. Fazemos móveis planejados sob medida, para residência e comércio.',
     'Fazemos medição conforme disponibilidade da agenda. Após a medição, seu orçamento fica pronto em 2 a 4 dias.',
     'Projeto 3D com arquiteto parceiro, conforme disponibilidade.',
-    'Para garantir sua entrega e instalação em Janeiro, com prazo de até 60 dias garantido em contrato, o fechamento precisa ser em Novembro.',
+    campanha.destaque,
   ],
-  ctaPrimary: 'Quero garantir minha entrega em Janeiro',
+  ctaPrimary: campanha.cta,
   ctaSecondary: 'Ver projetos',
   // Destaques curtos que aparecem no rodapé do hero
   highlights: [
@@ -129,14 +144,14 @@ export const processo = {
     },
     {
       number: '04',
-      title: 'Fechamento em Novembro',
+      title: 'Fechamento do projeto',
       text: 'Você aprova o projeto e trava preço e data.',
       image: processoFabrica,
       imageAlt: 'Vista do alto da fábrica da Mãos que Criam em Ribeirão Preto, com móveis em produção',
     },
     {
       number: '05',
-      title: 'Entrega e Instalação - Janeiro',
+      title: 'Entrega e Instalação',
       text: 'Prazo de até 60 dias garantido em contrato.',
       image: equipeInstalacao,
       imageAlt: 'Montadores da Mãos que Criam instalando armários aéreos',
@@ -221,7 +236,7 @@ export const depoimentos = {
 export const faq = [
   {
     q: 'Qual é o prazo para ficar pronto?',
-    a: 'Entrega e instalação em até 60 dias, com o prazo garantido em contrato. Para receber em Janeiro, o fechamento precisa ser até 30 de Novembro.',
+    a: `Entrega e instalação em até 60 dias, com o prazo garantido em contrato. ${campanha.faq}`,
   },
   {
     q: 'Vocês fazem o projeto em 3D?',
